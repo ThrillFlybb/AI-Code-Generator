@@ -1,0 +1,35 @@
+[project]
+name = "codepilot-api"
+version = "0.1.0"
+description = "FastAPI backend for CodePilot AI."
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.14.0",
+  "email-validator>=2.2.0",
+  "fastapi>=0.115.0",
+  "httpx>=0.28.0",
+  "bcrypt<4.1",
+  "passlib[bcrypt]>=1.7.4",
+  "psycopg[binary]>=3.2.3",
+  "pydantic-settings>=2.6.1",
+  "python-jose[cryptography]>=3.3.0",
+  "python-multipart>=0.0.19",
+  "slowapi>=0.1.9",
+  "sqlalchemy>=2.0.36",
+  "uvicorn[standard]>=0.32.0"
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = ["alembic*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
